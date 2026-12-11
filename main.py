@@ -37,9 +37,9 @@ for recipe in recipes_tags:
     # date = ''
     # description = recipe.select_one('')
     title = recipe.select_one(selector='.card__title-text').get_text()
-    href_link = recipe.get('href')
+    href_link = recipe.get('href') or ''
 
-    recipes_lists.append({'title': title, 'link': href_link})
+    if len(href_link): recipes_lists.append({'title': title, 'link': href_link})
 
 with open('recipes.csv', newline='', mode='a+') as file:
     writer = csv.DictWriter(f=file, fieldnames=['title', 'link'])
